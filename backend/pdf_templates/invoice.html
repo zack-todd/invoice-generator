@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="invoice.css">
+</head>
+<body>
+    <div class="header">
+        <div class="company-info">
+            <div class="company-name">{{ company_name }}</div>
+            <div>{{ company_address }}</div>
+            <div>{{ company_email }}</div>
+        </div>
+        <div class="invoice-meta">
+            <h1>INVOICE</h1>
+            <table>
+                <tr><td>Invoice Number:</td><td><strong>{{ invoice.number }}</strong></td></tr>
+                <tr><td>Invoice Date:</td><td>{{ invoice.date }}</td></tr>
+                <tr><td>Due Date:</td><td>{{ invoice.due_date }}</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="bill-to">
+        <h3>Bill To</h3>
+        <div><strong>{{ invoice.client_name }}</strong></div>
+        {% if invoice.client_address %}
+        <div>{{ invoice.client_address }}</div>
+        {% endif %}
+        <div>{{ invoice.client_email }}</div>
+    </div>
+
+    <table class="items">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th style="text-align:center">Quantity</th>
+                <th class="amount">Unit Price ({{ invoice.currency }})</th>
+                <th class="amount">Total ({{ invoice.currency }})</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in line_items %}
+            <tr>
+                <td>{{ item.description }}</td>
+                <td style="text-align:center">{{ item.quantity }}</td>
+                <td class="amount">{{ "%.2f"|format(item.unit_price) }}</td>
+                <td class="amount">{{ "%.2f"|format(item.total) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="totals">
+        <table>
+            <tr>
+                <td class="label">Subtotal</td>
+                <td class="amount">{{ invoice.currency }} {{ "%.2f"|format(invoice.subtotal) }}</td>
+            </tr>
+            {% if invoice.vat_enabled %}
+            <tr>
+                <td class="label">VAT @ 20%</td>
+                <td class="amount">{{ invoice.currency }} {{ "%.2f"|format(invoice.vat_amount) }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td class="label">VAT</td>
+                <td class="amount">N/A</td>
+            </tr>
+            {% endif %}
+            <tr class="total-row">
+                <td>TOTAL</td>
+                <td class="amount">{{ invoice.currency }} {{ "%.2f"|format(invoice.total) }}</td>
+            </tr>
+        </table>
+    </div>
+
+    {% if invoice.notes %}
+    <div class="footer-note">{{ invoice.notes }}</div>
+    {% endif %}
+</body>
+</html>

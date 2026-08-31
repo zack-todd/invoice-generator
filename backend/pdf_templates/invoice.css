@@ -1,0 +1,122 @@
+@page {
+    size: A4;
+    margin: 20mm 15mm 25mm 15mm;
+    @bottom-center {
+        content: "Page " counter(page) " of " counter(pages);
+        font-size: 9pt;
+        color: #888;
+    }
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    color: #222;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #2c5282;
+    padding-bottom: 15px;
+}
+
+.company-name {
+    font-size: 22pt;
+    font-weight: bold;
+    color: #2c5282;
+}
+
+.invoice-meta {
+    text-align: right;
+}
+
+.invoice-meta h1 {
+    font-size: 18pt;
+    color: #2c5282;
+    margin: 0 0 5px 0;
+}
+
+.invoice-meta table {
+    margin-left: auto;
+}
+
+.bill-to {
+    margin-bottom: 25px;
+}
+
+.bill-to h3 {
+    color: #2c5282;
+    margin-bottom: 5px;
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+table.items {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+table.items th {
+    background: #2c5282;
+    color: white;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 9pt;
+}
+
+table.items td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+table.items tr:nth-child(even) td {
+    background: #f7fafc;
+}
+
+table.items .amount {
+    text-align: right;
+}
+
+.totals {
+    width: 280px;
+    margin-left: auto;
+    margin-bottom: 30px;
+}
+
+.totals table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.totals td {
+    padding: 5px 10px;
+}
+
+.totals .label {
+    color: #555;
+}
+
+.totals .total-row td {
+    font-weight: bold;
+    font-size: 12pt;
+    border-top: 2px solid #2c5282;
+    padding-top: 8px;
+    color: #2c5282;
+}
+
+.totals .amount {
+    text-align: right;
+}
+
+.footer-note {
+    font-size: 9pt;
+    color: #666;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 10px;
+    margin-top: 20px;
+}
